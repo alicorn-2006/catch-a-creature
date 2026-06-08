@@ -1,0 +1,229 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Trebuchet MS', sans-serif;
+    background-image:url("images/background.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:white;
+    overflow:hidden;
+}
+
+/* HUD */
+
+.hud{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:15px;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid #FFD54A;
+    color:white;
+}
+
+/* GAME AREA */
+#holesContainer{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+#molehole{
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    display: none;
+}
+
+.holeBox{
+        position:absolute;
+    width:120px;
+    height:120px;
+}
+
+.hole{
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    width:115px;
+    height:42px;
+    background:radial-gradient(circle, #000 20%, #10100b 55%, #2b1b0c 100%);
+    border-radius:50%;
+    box-shadow:
+        inset 0 0 18px black,
+        0 0 20px rgba(255,213,74,.2);
+    z-index:2;
+}
+
+#gameArea{
+    position:relative;
+    width:100vw;
+    height:calc(100vh - 65px);
+    overflow:hidden;
+}
+
+/* CREATURE */
+
+.creature{
+    position:absolute;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(80px);
+    width:85px;
+    height:85px;
+    object-fit:contain;
+    opacity:0;
+    cursor:pointer;
+    z-index:1;
+    transition:.25s ease;
+}
+
+.creature.popUp{
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+}
+
+#creature.popDown{
+    transform:translateX(-50%) translateY(70px);
+    opacity:0;
+}
+
+.creature:hover{
+    filter:
+        drop-shadow(0 0 10px white)
+        drop-shadow(0 0 18px #FFD54A);
+}
+
+/* MODALS */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.hidden{
+    display:none;
+}
+
+
+.modal-content{
+   width:460px;
+    padding:30px;
+    border-radius:24px;
+    background:rgba(10,20,15,0.92);
+    backdrop-filter:blur(12px);
+    border:3px solid #FFD54A;
+    color:white;
+    box-shadow: 0 0 25px rgba(255,213,74,.4);
+}
+
+.modal-content h1,
+.modal-content h2{
+    color:#FFD54A;
+    margin-bottom:20px;
+    text-shadow:0 0 12px rgba(255,213,74,.8);
+}
+
+/* GUIDE */
+
+.creatureGuide{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:20px 0;
+}
+
+.guide{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.guide img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+
+.normal{
+    background:#27523c;
+}
+.gold{
+    background:#5d4f14;
+    color:#FFD54A;
+}
+.life{
+    background:#205c3a;
+    color:#5AFF9A;
+}
+.bomb{
+    background:#5b2222;
+    color:#FF7575;
+}
+
+/* BUTTONS */
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:linear-gradient(45deg, #FFD54A, #5AFF9A);
+    color:#08120d;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(255,213,74,.8);
+}
+
+/* COUNTDOWN */
+
+#countdown{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:8rem;
+    color:#6BE675;
+    text-shadow: 0 0 20px #6BE675;
+    display:none;
+    z-index:2000;
+}
+
+@media(max-width:768px){
+
+    .holeBox{
+        width:90px;
+        height:100px;
+    }
+
+    .hole{
+        width:90px;
+        height:35px;
+    }
+
+    .creature{
+        width:65px;
+        height:65px;
+    }
+}

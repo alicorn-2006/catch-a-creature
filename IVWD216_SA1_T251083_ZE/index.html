@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Spirit Hunt</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- START SCREEN -->
+
+    <div id="startModal" class="modal">
+
+        <div class="modal-content">
+
+            <h1>🌿 Forest Spirit Hunt 🌿</h1>
+
+            <p>
+                Catch magical creatures before they disappear!
+            </p>
+
+            <div class="creatureGuide">
+                <div class="guide normal">
+                    <img src="images/normal.png" alt="Normal Spirit">
+                    Normal Spirit = 5 Points
+                </div>
+                <div class="guide gold">
+                    <img src="images/gold.png" alt="Golden Spirit">
+                    Golden Spirit = 20 Points
+                </div>
+                <div class="guide life">
+                    <img src="images/life.png" alt="Healing Spirit">
+                    Healing Spirit = 1 Life
+                </div>
+                <div class="guide bomb">
+                    <img src="images/bomb.png" alt="Corrupted Spirit">
+                    Corrupted Spirit = Lose 1 Life
+                </div>
+            </div>
+
+            <label>Select Difficulty</label>
+
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+
+            <button id="startBtn">
+                Start Adventure
+            </button>
+        </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown"></div>
+
+    <!-- HUD -->
+    <header class="hud">
+        <div>⭐ Score: <span id="score">0</span></div>
+        <div>❤️ Lives: <span id="lives">3</span></div>
+        <div>🎯 Hits: <span id="hits">0</span></div>
+        <div>❌ Misses: <span id="misses">0</span></div>
+        <div>⏳ Time: <span id="time">60</span></div>
+    </header>
+
+    <!-- GAME AREA -->
+    <main id="gameArea">
+        <div id="holesContainer"></div>
+    </main>
+
+    <!-- RESULTS SCREEN -->
+    <div id="resultsModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🌲 Adventure Complete!</h2>
+            <p>Final Score: <span id="finalScore"></span></p>
+            <p>High Score: <span id="highScore"></span></p>
+            <p>Total Hits: <span id="finalHits"></span></p>
+            <p>Total Misses: <span id="finalMisses"></span></p>
+            <p>Bombs Avoided: <span id="finalBombsAvoided"></span></p>
+            <p>Lives Remaining: <span id="finalLives"></span></p>
+            <button onclick="location.reload()">
+                Play Again
+            </button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
